@@ -1,0 +1,45 @@
+{
+  "train_period": "2019-01-01 through 2021-12-31",
+  "validation_period": "2022-01-01 through 2022-12-31",
+  "train_rows": 329874,
+  "train_fraud_cases": 2930,
+  "validation_rows": 110247,
+  "validation_fraud_cases": 960,
+  "validation_fraud_prevalence_no_skill_average_precision_reference": 0.008707719937957496,
+  "features": [
+    "log_transaction_amount",
+    "hour",
+    "day_of_week",
+    "month",
+    "account_type",
+    "transaction_type",
+    "transaction_direction",
+    "merchant_category",
+    "state",
+    "channel"
+  ],
+  "models": {
+    "logistic_regression": {
+      "average_precision": 0.015104683513951571,
+      "roc_auc": 0.5434895904819421,
+      "top_1_percent_queue": {
+        "reviewed": 1103,
+        "fraud_found": 39,
+        "precision": 0.03535811423390753,
+        "recall": 0.040625
+      }
+    },
+    "histogram_gradient_boosting": {
+      "average_precision": 0.017663751099927585,
+      "roc_auc": 0.5433608106789157,
+      "top_1_percent_queue": {
+        "reviewed": 1103,
+        "fraud_found": 84,
+        "precision": 0.07615593834995467,
+        "recall": 0.0875
+      }
+    }
+  },
+  "selection_note": "2022 is a validation period, not an untouched final test; use only for model selection.",
+  "sklearn_version": "1.9.1"
+}

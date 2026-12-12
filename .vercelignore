@@ -1,0 +1,13 @@
+sources/
+reports/
+scripts/
+data/raw/
+data/processed/transactions_prepared.csv
+data/processed/transactions_with_history.csv
+data/analyst_reviews.sqlite
+models/hist_gradient_boosting_2022_candidate.joblib
+models/logistic_rule_comparison.joblib
+models/logistic_with_history.joblib
+app/static/
+**/__pycache__/
+**/*.pyc

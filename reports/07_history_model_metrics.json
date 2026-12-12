@@ -1,0 +1,41 @@
+{
+  "train_period": "2019-01-01 through 2022-12-31",
+  "test_period": "2023-01-01 through 2023-12-31",
+  "train_rows": 440121,
+  "train_fraud_cases": 3890,
+  "test_rows": 109584,
+  "test_fraud_cases": 981,
+  "test_fraud_prevalence_no_skill_average_precision_reference": 0.00895203679369251,
+  "history_features": [
+    "has_prior_history",
+    "log_prior_transaction_count",
+    "log_prior_average_amount",
+    "log_hours_since_previous",
+    "log_amount_vs_prior_average"
+  ],
+  "history_definition": "Strictly earlier transactions for the same customer; exact-timestamp ties share the same prior history; no fraud labels used.",
+  "models": {
+    "transaction_only": {
+      "average_precision": 0.014029156421556603,
+      "roc_auc": 0.5524490470172188,
+      "top_1_percent_review_queue": {
+        "reviewed": 1096,
+        "fraud_found": 46,
+        "precision": 0.041970802919708027,
+        "recall": 0.046890927624872576
+      }
+    },
+    "with_prior_customer_history": {
+      "average_precision": 0.014128250405042843,
+      "roc_auc": 0.5509821832068493,
+      "top_1_percent_review_queue": {
+        "reviewed": 1096,
+        "fraud_found": 46,
+        "precision": 0.041970802919708027,
+        "recall": 0.046890927624872576
+      }
+    }
+  },
+  "sklearn_version": "1.9.1",
+  "warning": "Synthetic data; future-period ranking only; not calibrated or suitable for real decisions."
+}

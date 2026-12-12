@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f7f6">
+  <title>Fraud Investigation | Analyst Dashboard</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Fraud investigation home">
+      <span class="brand-mark">F</span>
+      <span><strong>Clearline</strong><small>Fraud operations</small></span>
+    </a>
+    <div class="topbar-right">
+      <span class="avatar" aria-label="Analyst">A</span>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <section class="panel checker-panel" aria-labelledby="checker-title">
+      <div class="panel-heading"><div><h2 id="checker-title">Check a transaction</h2><p>Enter transaction details to see its payment type and review priority.</p></div></div>
+      <form id="score-form" class="score-form">
+        <label>Payment type<select name="transaction_type" required></select></label>
+        <label>Amount (INR)<input name="transaction_amount" type="number" min="0.01" step="0.01" required placeholder="For example, 1500"></label>
+        <label>Date and time<input name="transaction_timestamp" type="datetime-local" value="2023-08-01T12:00" required></label>
+        <label>Account type<select name="account_type" required></select></label>
+        <label>Direction<select name="transaction_direction" required></select></label>
+        <label>Merchant category<select name="merchant_category" required></select></label>
+        <label>State<select name="state" required></select></label>
+        <label>Channel<select name="channel" required></select></label>
+        <div class="score-form-action"><button type="submit" class="primary-button">Check sample <span>→</span></button><span id="score-message" role="status"></span></div>
+      </form>
+      <div id="score-result" class="score-result hidden" role="status">
+        <strong id="result-type"></strong><span id="result-percentile"></span><p id="result-note"></p>
+      </div>
+      <p class="checker-disclaimer">This score is a review-priority estimate, not proof of fraud.</p>
+    </section>
+
+    <section class="page-heading">
+      <div>
+        <p class="eyebrow">INVESTIGATIONS <span>/</span> QUEUE</p>
+        <h1>Review transactions</h1>
+        <p class="subheading">Work through the highest-ranked items and record what you find.</p>
+      </div>
+      <div class="model-chip"><span class="pulse-dot"></span><span><b>Review prioritization</b><small>Items ranked for analyst review</small></span></div>
+    </section>
+
+    <section class="metrics-grid" aria-label="Queue overview">
+      <article class="metric-card"><span class="metric-label">Transactions</span><strong id="metric-total">—</strong><small>Available for review</small></article>
+      <article class="metric-card"><span class="metric-label">In current queue</span><strong id="metric-queue">—</strong><small id="metric-scope">Highest-ranked items</small></article>
+      <article class="metric-card"><span class="metric-label">Reviewed by analysts</span><strong id="metric-reviewed">—</strong><small id="review-storage-label">Saved on this computer</small></article>
+      <article class="metric-card score-card"><span class="metric-label">Score meaning</span><strong>Relative rank</strong><small>Not a fraud probability</small></article>
+    </section>
+
+    <section class="workspace-grid">
+      <section class="panel queue-panel" aria-labelledby="queue-title">
+        <div class="panel-heading">
+          <div><h2 id="queue-title">Review queue</h2><p id="queue-caption">Prioritized by review score</p></div>
+          <span class="count-pill" id="queue-count">0 items</span>
+        </div>
+
+        <div class="filters">
+          <label class="search-field"><span class="sr-only">Search transaction or customer ID</span><span class="search-icon">⌕</span><input id="search" type="search" placeholder="Search transaction or customer ID"></label>
+          <label><span class="filter-label">Payment type</span><select id="type-filter"><option>Loading…</option></select></label>
+          <label><span class="filter-label">Review status</span><select id="status-filter"><option>All statuses</option><option>Needs review</option><option>Investigating</option><option>Fraud confirmed</option><option>Legitimate</option><option>Escalate</option></select></label>
+          <label><span class="filter-label">Review capacity</span><select id="capacity-filter"><option value="1">Top 1%</option><option value="2">Top 2%</option><option value="5">Top 5%</option><option value="10">Top 10%</option><option value="25">Top 25%</option><option value="50">Top 50%</option><option value="100">All items</option></select></label>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Transaction</th><th>Type</th><th>Amount</th><th>Time</th><th>Score rank</th><th>Status</th></tr></thead>
+            <tbody id="queue-body"><tr><td colspan="6" class="empty-cell">Loading review queue…</td></tr></tbody>
+          </table>
+        </div>
+        <div class="queue-footer"><span id="page-label">—</span><div class="page-controls"><button class="icon-button" id="previous" aria-label="Previous page" disabled>←</button><button class="icon-button" id="next" aria-label="Next page" disabled>→</button></div></div>
+      </section>
+
+      <aside class="panel detail-panel" aria-labelledby="detail-title">
+        <div class="panel-heading detail-heading"><div><p class="eyebrow">CASE DETAILS</p><h2 id="detail-title">Select a transaction</h2></div><span class="detail-status" id="detail-status">—</span></div>
+        <div id="detail-placeholder" class="detail-placeholder"><div class="placeholder-icon">↖</div><strong>Choose an item from the queue</strong><p>Its transaction details and review controls will appear here.</p></div>
+        <div id="detail-content" class="hidden">
+          <div class="score-summary"><div><span>Review priority score</span><strong id="detail-score">—</strong></div><span class="rank-label">Higher score = earlier review</span></div>
+          <div class="detail-facts">
+            <div><span>Transaction amount</span><strong id="detail-amount">—</strong></div>
+            <div><span>Transaction time</span><strong id="detail-time">—</strong></div>
+            <div><span>Payment type</span><strong id="detail-type">—</strong></div>
+            <div><span>Direction</span><strong id="detail-direction">—</strong></div>
+            <div><span>Merchant category</span><strong id="detail-category">—</strong></div>
+            <div><span>Channel</span><strong id="detail-channel">—</strong></div>
+            <div><span>State</span><strong id="detail-state">—</strong></div>
+            <div><span>Customer reference</span><strong id="detail-customer">—</strong></div>
+          </div>
+          <div class="explanation-note"><span>i</span><p><strong>Review the transaction facts.</strong> A high score signals review priority; it does not confirm fraud.</p></div>
+          <form id="review-form">
+            <label for="review-status">Your review</label>
+            <select id="review-status"><option>Needs review</option><option>Investigating</option><option>Fraud confirmed</option><option>Legitimate</option><option>Escalate</option></select>
+            <label for="review-notes">Investigation notes <span class="optional">(optional)</span></label>
+            <textarea id="review-notes" rows="3" maxlength="800" placeholder="Record the evidence or next action…"></textarea>
+            <div class="form-footer"><span id="save-message" role="status"></span><button type="submit" class="primary-button">Save review <span>→</span></button></div>
+          </form>
+        </div>
+      </aside>
+    </section>
+
+    <footer class="page-footer"><span>Clearline Fraud Operations</span><span>Analyst review workspace</span></footer>
+  </main>
+  <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+{
+  "dataset": "data/processed/transactions_prepared.csv",
+  "train_period": "2019-01-01 through 2022-12-31",
+  "test_period": "2023-01-01 through 2023-12-31",
+  "excluded_period": "2024 (only 295 rows; too small for the main holdout)",
+  "train_rows": 440121,
+  "train_fraud_cases": 3890,
+  "test_rows": 109584,
+  "test_fraud_cases": 981,
+  "test_fraud_prevalence_no_skill_average_precision_reference": 0.00895203679369251,
+  "split_interpretation": "Future-period evaluation; repeated customers can occur on both sides, IDs are not model features.",
+  "excluded_from_all_models": [
+    "transaction_id and customer_id (identifiers)",
+    "account_balance (after transaction)",
+    "transaction_status (final status)",
+    "transaction_hour (duplicated by timestamp)",
+    "credit_score, loan fields, kyc_status (snapshot timing not confirmed)",
+    "is_fraud is the target, never a feature"
+  ],
+  "baseline_features": [
+    "log_transaction_amount",
+    "hour",
+    "day_of_week",
+    "month",
+    "account_type",
+    "transaction_type",
+    "transaction_direction",
+    "merchant_category",
+    "state",
+    "channel"
+  ],
+  "rule_feature": {
+    "name": "kaggle_described_night_high_amount",
+    "definition": "hour >= 22 or hour < 6, and transaction_amount > INR 500,000",
+    "why_compared": "Published in the Kaggle data card as a synthetic risk pattern; included only as an explicit comparison.",
+    "generalization_warning": "This feature may reproduce the dataset's label-generation rule and is not evidence of real-world fraud behavior."
+  },
+  "models": [
+    {
+      "model": "logistic_base",
+      "average_precision": 0.014029156421556603,
+      "roc_auc": 0.5524490470172188,
+      "threshold_0_5": {
+        "precision": 0.010414376786106837,
+        "recall": 0.38634046890927626,
+        "f1": 0.02028202178042972,
+        "confusion_matrix_tn_fp_fn_tp": [
+          72590,
+          36013,
+          602,
+          379
+        ]
+      },
+      "top_1_percent_review_queue": {
+        "transactions_reviewed": 1096,
+        "fraud_cases_found": 46,
+        "precision": 0.041970802919708027,
+        "recall": 0.046890927624872576
+      }
+    },
+    {
+      "model": "logistic_with_kaggle_rule",
+      "average_precision": 0.015449545831888047,
+      "roc_auc": 0.552342053879469,
+      "threshold_0_5": {
+        "precision": 0.01082753286929621,
+        "recall": 0.37104994903160043,
+        "f1": 0.021041070551172,
+        "confusion_matrix_tn_fp_fn_tp": [
+          75349,
+          33254,
+          617,
+          364
+        ]
+      },
+      "top_1_percent_review_queue": {
+        "transactions_reviewed": 1096,
+        "fraud_cases_found": 51,
+        "precision": 0.046532846715328466,
+        "recall": 0.05198776758409786
+      }
+    }
+  ],
+  "class_weight": "balanced",
+  "random_oversampling_or_smote": false,
+  "sklearn_version": "1.9.1",
+  "note": "Synthetic-data baseline. Scores are for ranking only and are not calibrated real-world fraud probabilities."
+}

@@ -1,0 +1,16 @@
+# Keep the source dataset and user-specific material out of the repository.
+/sources/
+/AGENTS.md
+/data/raw/
+/data/analyst_reviews.sqlite
+/data/processed/*
+!/data/processed/demo_queue_2023.csv
+/models/*
+!/models/logistic_baseline.joblib
+
+# Local Python and deployment files.
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.vercel/
